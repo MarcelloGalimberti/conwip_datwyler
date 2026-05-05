@@ -99,7 +99,13 @@ with st.sidebar:
     st.header("Impostazioni")
 
     uploaded = st.file_uploader("Carica file Excel", type=["xlsx", "xls"])
-    file_bytes = uploaded.read() if uploaded else DEFAULT_FILE.read_bytes()
+    if uploaded:
+        file_bytes = uploaded.read()
+    elif DEFAULT_FILE.exists():
+        file_bytes = DEFAULT_FILE.read_bytes()
+    else:
+        st.warning("Carica il file WIP (db_numero.xlsx) per avviare l'app.")
+        st.stop()
 
     df_num_all, df_attr = load_raw(file_bytes)
 
